@@ -30,6 +30,7 @@ paths_to_remove=(
     "$XDG_CONFIG_HOME/grip"
     "$XDG_CONFIG_HOME/hg"
     "$XDG_RUNTIME_DIR/terminfo"
+    "$HOME/.editorconfig"
 )
 
 for path in "${paths_to_remove[@]}"; do

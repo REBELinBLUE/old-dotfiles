@@ -21,6 +21,8 @@ fi
 
 brew update
 
+# chezmoi
+
 # Install brew apps
 brew tap homebrew/bundle
 brew bundle --file=brewfiles/all
