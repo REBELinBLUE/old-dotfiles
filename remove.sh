@@ -26,7 +26,10 @@ for package in "${packages_to_remove[@]}"; do
 done
 
 paths_to_remove=(
-
+    "$HOME/.finicky.js",
+    "$XDG_CONFIG_HOME/grip"
+    "$XDG_CONFIG_HOME/hg"
+    "$XDG_RUNTIME_DIR/terminfo"
 )
 
 for path in "${paths_to_remove[@]}"; do

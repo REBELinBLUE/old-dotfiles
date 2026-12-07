@@ -1,4 +1,4 @@
-# Make sublime the default editor locally and nano when via SSH
+# Make code the default editor locally and nano when via SSH
 if not set -q SSH_CLIENT; and not set -q SSH_TTY
     set -xg EDITOR "code -w"
     set -xg KUBE_EDITOR "subl -w"
@@ -10,7 +10,6 @@ end
 set -gx HOMEBREW_PREFIX "/opt/homebrew"
 set -gx HOMEBREW_CELLAR "/opt/homebrew/Cellar"
 set -gx HOMEBREW_REPOSITORY "/opt/homebrew"
-#set -xg HOMEBREW_CASK_OPTS "--appdir=/Applications" # --caskroom=/opt/homebrew-cask/Caskroom"
 
 # XDG directories
 set -xg XDG_CONFIG_HOME $HOME/.config
@@ -36,11 +35,6 @@ set -xg NPM_CONFIG_LOGLEVEL "error"
 #set -xg GPG_TTY (tty)
 set -xg SSH_AUTH_SOCK $XDG_RUNTIME_DIR/1password/agent.sock
 
-#set -xg DOCKER_HOST unix://$HOME/.colima/default/docker.sock
-
-# Look for terminfo files under data
-set -xg TERMINFO $XDG_RUNTIME_DIR/terminfo
-
 # Set the composer home dir
 set -xg COMPOSER_HOME $XDG_CONFIG_HOME/composer
 set -xg COMPOSER_CACHE_DIR $XDG_CACHE_HOME/composer
@@ -48,25 +42,10 @@ set -xg COMPOSER_CACHE_DIR $XDG_CACHE_HOME/composer
 # Other config files
 set -xg GETIPLAYER_PROFILE $XDG_CONFIG_HOME/get_iplayer
 set -xg INPUTRC $XDG_CONFIG_HOME/readline/inputrc
-set -xg ACKRC $XDG_CONFIG_HOME/ack/ackrc # Is this still used?
-set -xg MYSQL_HISTFILE $XDG_CACHE_HOME/mysql_history
-set -xg LESSHISTFILE $XDG_CACHE_HOME/less_history
-set -xg SDIRS $XDG_CONFIG_HOME/marks
-set -xg PGCLIRC $XDG_CONFIG_HOME/pgcli/config
-set -xg MYCLIRC $XDG_CONFIG_HOME/mycli/config
-set -xg HTTPIE_CONFIG_DIR $XDG_CONFIG_HOME/httpie # Is this still used?
 set -xg NPM_CONFIG_USERCONFIG $XDG_CONFIG_HOME/npm/npmrc
-set -xg SCREENRC $XDG_CONFIG_HOME/screen/screenrc  # Is this still used?
-set -xg HGRCPATH $XDG_CONFIG_HOME/hg/hgrc  # Is this still used?
-set -xg TIGRC_USER $XDG_CONFIG_HOME/tig/tigrc  # Is this still used?
-set -xg BABEL_CACHE_PATH $XDG_CACHE_HOME/babel.json
-set -xg GEMRC $XDG_CONFIG_HOME/gemrc/config  # Is this still used?
-#set -xg GEM_HOME $HOME/.local/lib/ruby/gems/$RUBY_VERSION # FIXME: Why is this not working?
-set -xg GEM_SPEC_CACHE $XDG_CACHE_HOME/gem/specs
-set -xg GRIPHOME $XDG_CONFIG_HOME/grip # Is this still used?
 set -xg VIMINIT 'let $MYVIMRC="$XDG_CONFIG_HOME/vim/vimrc" | source $MYVIMRC'
 set -xg NVM_DIR $XDG_CONFIG_HOME/nvm
-set -xg OP_TOKENS_FILE $HOME/.dotfiles/files/.tokens.env
+set -xg OP_TOKENS_FILE $HOME/.dotfiles/files/.tokens.env # What is this?
 set -xg TG_LOG_FORMAT bare
 
 set -xg nvm_prefix $HOMEBREW_PREFIX/opt/nvm
@@ -122,8 +101,6 @@ set -xg MANPATH $HOMEBREW_PREFIX/opt/findutils/libexec/gnuman \
                 /usr/local/MacGPG2/share/man \
                 /usr/local/share/man \
                 /usr/share/man
-
-set -xga INFOPATH $HOMEBREW_PREFIX/share/info
 
 # Set LS_COLORS
 eval (dircolors -c $HOME/.dotfiles/files/shell/fish/dircolors | sed 's/>&\/dev\/null$//')

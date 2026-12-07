@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 source $HOME/.dotfiles/scripts/utils/utils.sh
 
 if ! is_os "darwin"; then
     e_error "The setup script is only for OS X"
     exit 1
 fi
+
+# Close any open System Settings panes, to prevent them from overriding
+# settings we're about to change
+osascript -e 'tell application "System Settings" to quit'
 
 # Ask for the administrator password upfront
 sudo -v
@@ -40,6 +46,9 @@ defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
 # Check for software updates daily, not just once per week
 defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
 
+# Disable Resume system-wide
+defaults write com.apple.systempreferences NSQuitAlwaysKeepsWindows -bool false
+
 # Disable smart quotes as they’re annoying when typing code
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 
@@ -56,6 +65,9 @@ defaults write NSGlobalDomain AppleWindowTabbingMode -string "manual"
 # Turn off window tiling by dragging to screen edges, and margins between tiled windows
 defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
 defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+
+# Hide Siri from menu bar
+defaults write com.apple.Siri StatusMenuVisible -bool false
 
 ###############################################################################
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
@@ -99,6 +111,20 @@ defaults write com.apple.screensaver askForPasswordDelay -int 0
 
 # Save screenshots in PNG format (other options: BMP, GIF, JPG, PDF, TIFF)
 defaults write com.apple.screencapture type -string "png"
+
+###############################################################################
+# Photos                                                                      #
+###############################################################################
+
+# Prevent Photos from opening automatically when devices are plugged in
+defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
+
+###############################################################################
+# Safari                                                                      #
+###############################################################################
+
+# Web Inspector in WebKit views
+defaults write -g WebKitDeveloperExtras -bool true
 
 ###############################################################################
 # Finder                                                                      #
@@ -160,11 +186,14 @@ defaults write com.apple.finder FXInfoPanesExpanded -dict \
     Privileges -bool true
 
 ###############################################################################
-# Dock, and hot corners                                                       #
+# Dock and hot corners                                                        #
 ###############################################################################
 
 # Set the icon size of Dock items to 70 pixels
 defaults write com.apple.dock tilesize -int 70
+
+# Show indicator lights for open applications in the Dock
+defaults write com.apple.dock show-process-indicators -bool true
 
 # Minimize windows into their application’s icon
 defaults write com.apple.dock minimize-to-application -bool true
@@ -183,6 +212,16 @@ defaults write com.apple.dock wvous-br-corner -int 5
 defaults write com.apple.dock wvous-br-modifier -int 0
 
 ###############################################################################
+# Window Manager                                                              #
+###############################################################################
+
+# Disable "Click wallpaper to reveal Desktop"
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+
+# Displays have separate Spaces
+defaults write com.apple.spaces spans-displays -bool true
+
+###############################################################################
 # TextEdit                                                                    #
 ###############################################################################
 
@@ -197,12 +236,8 @@ defaults write com.apple.TextEdit PlainTextEncodingForWrite -int 4
 # iTerm 2                                                                     #
 ###############################################################################
 
-# FIXME: Add cursor setting & set the theme to default
-# Install the IR_Black and Afterglow theme for iTerm & Terminal
-open -g -a /System/Applications/Utilities/Terminal.app $HOME/.dotfiles/prefs/IR_Black.terminal
-open -g -a /System/Applications/Utilities/Terminal.app  $HOME/.dotfiles/prefs/Afterglow.terminal
 # open -g -a /Applications/iTerm.app $HOME/.dotfiles/prefs/IR_Black.itermcolors
-# open -g -a /Applications/iTerm.app  $HOME/.dotfiles/prefs/Afterglow.itermcolors
+# open -g -a /Applications/iTerm.app $HOME/.dotfiles/prefs/Afterglow.itermcolors
 
 # Specify the preferences directory
 defaults write com.googlecode.iterm2 PrefsCustomFolder -string "~/.dotfiles/files/config/iterm2/"
@@ -216,6 +251,16 @@ defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile_se
 
 # Set the password manager
 defaults write com.googlecode.iterm2 NoSyncPasswordManagerDataSourceName -string "OnePassword"
+
+###############################################################################
+# Terminal                                                                    #
+###############################################################################
+
+open -g -a /System/Applications/Utilities/Terminal.app $HOME/.dotfiles/prefs/IR_Black.terminal
+open -g -a /System/Applications/Utilities/Terminal.app $HOME/.dotfiles/prefs/Afterglow.terminal
+
+# Only use UTF-8 in Terminal.app
+defaults write com.apple.terminal StringEncodings -array 4
 
 ###############################################################################
 # Sublime Text                                                                #
