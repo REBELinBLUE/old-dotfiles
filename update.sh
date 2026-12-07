@@ -19,13 +19,13 @@ brew upgrade
 composer global install
 
 # Update brew apps
-brew bundle --file=brewfiles/all
+brew bundle --file=~/.brewfiles/all
 
 # On work computer
-#brew bundle --file=brewfiles/work
+#brew bundle --file=~/.brewfiles/work
 
 # On home computer
-# brew bundle --file=brewfiles/personal
+# brew bundle --file=~/.brewfiles/personal
 
 source $HOME/.dotfiles/scripts/dotfiles.sh
 

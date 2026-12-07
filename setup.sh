@@ -25,14 +25,14 @@ brew update
 
 # Install brew apps
 brew tap homebrew/bundle
-brew bundle --file=brewfiles/all
-brew bundle --file=brewfiles/extras
+brew bundle --file=~/.brewfiles/all
+brew bundle --file=~/.brewfiles/extras
 
 # On work computer
-# brew bundle --file=brewfiles/work
+# brew bundle --file=~/.brewfiles/work
 
 # On home computer
-# brew bundle --file=brewfiles/personal
+# brew bundle --file=~/.brewfiles/personal
 
 source $HOME/.dotfiles/scripts/homebrew.sh
 source $HOME/.dotfiles/scripts/dotfiles.sh

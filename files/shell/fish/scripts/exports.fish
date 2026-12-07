@@ -102,7 +102,7 @@ fish_add_path --global --path --move \
 # Set LS_COLORS
 if status is-interactive
     if type -q dircolors
-        set -gx LS_COLORS (dircolors -c ~/.dircolors | string split ' ')[3]
+        set -gx LS_COLORS (dircolors -b ~/.dircolors | string match -rg "LS_COLORS='(.*)'")
     end
 end
 
