@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
 
-# FIXME: Update system preferences to prefer tabs never, Disable the recent menu
-# See https://github.com/mathiasbynens/dotfiles/blob/main/.macos
-
 source $HOME/.dotfiles/scripts/utils/utils.sh
 
 if ! is_os "darwin"; then
@@ -19,18 +16,6 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 ###############################################################################
 # General UI/UX                                                               #
 ###############################################################################
-# for domain in ~/Library/Preferences/ByHost/com.apple.systemuiserver.*; do
-#     defaults write "${domain}" dontAutoLoad -array \
-#         "/System/Library/CoreServices/Menu Extras/User.menu"
-# done
-# defaults write com.apple.systemuiserver menuExtras -array \
-#     "/System/Library/CoreServices/Menu Extras/TimeMachine.menu" \
-#     "/System/Library/CoreServices/Menu Extras/Volume.menu" \
-#     "/System/Library/CoreServices/Menu Extras/Battery.menu" \
-#     "/System/Library/CoreServices/Menu Extras/Clock.menu"
-
-# Disable menu bar transparency
-#defaults write com.apple.universalaccess reduceTransparency -bool true
 
 # Set sidebar icon size to small
 defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 1
@@ -61,46 +46,52 @@ defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
 # Disable smart quotes as they’re annoying when typing code
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 
-# Disable Resume system-wide
-# defaults write com.apple.systempreferences NSQuitAlwaysKeepsWindows -bool false
-
-# Disable automatic termination of inactive apps
-# defaults write NSGlobalDomain NSDisableAutomaticTermination -bool true
-
 # Disable smart dashes as they’re annoying when typing code
 defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
+
+# Dark mode, and dark app icons
+defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
+defaults write NSGlobalDomain AppleIconAppearanceTheme -string "RegularDark"
+
+# Prefer tabs when opening documents: Never (this is the "prefer tabs never" FIXME)
+defaults write NSGlobalDomain AppleWindowTabbingMode -string "manual"
+
+# Turn off window tiling by dragging to screen edges, and margins between tiled windows
+defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
+defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+
+# Hot corner: bottom right starts the screen saver
+defaults write com.apple.dock wvous-br-corner -int 5
+defaults write com.apple.dock wvous-br-modifier -int 0
 
 ###############################################################################
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
 ###############################################################################
 
-# Trackpad: enable tap to click for this user and for the login screen
-# defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
-# defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
-# defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+# Trackpad tracking speed
+defaults write NSGlobalDomain com.apple.trackpad.scaling -float 0.875
 
-# # Trackpad: map bottom right corner to right-click
-# defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadCornerSecondaryClick -int 0
-# defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadRightClick -bool true
-# defaults -currentHost write NSGlobalDomain com.apple.trackpad.trackpadCornerClickBehavior -int 0
-# defaults -currentHost write NSGlobalDomain com.apple.trackpad.enableSecondaryClick -bool true
+# Trackpad: tap to click, for this user and the login screen
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
+defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
-# # Trackpad: Swiping with 3 and 4
-# defaults write NSGlobalDomain AppleEnableSwipeNavigateWithScrolls -bool true
-# defaults -currentHost write NSGlobalDomain com.apple.trackpad.threeFingerHorizSwipeGesture -int 1
-# defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadThreeFingerHorizSwipeGesture -int 1
+# Trackpad: two-finger click for right-click (corner click off)
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadCornerSecondaryClick -int 0
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadRightClick -bool true
+defaults -currentHost write NSGlobalDomain com.apple.trackpad.enableSecondaryClick -bool true
+
+# Trackpad: three-finger swipe between full-screen apps
+defaults -currentHost write NSGlobalDomain com.apple.trackpad.threeFingerHorizSwipeGesture -int 2
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadThreeFingerHorizSwipeGesture -int 2
 
 # Set language and text formats
-defaults write NSGlobalDomain AppleLanguages -array "en"
+defaults write NSGlobalDomain AppleLanguages -array "en-GB"
 defaults write NSGlobalDomain AppleLocale -string "en_GB"
-#defaults write NSGlobalDomain AppleMeasurementUnits -string "Inches"
-#defaults write NSGlobalDomain AppleMetricUnits -bool true
 
 # Set the timezone; see `sudo systemsetup -listtimezones` for other values
 sudo systemsetup -settimezone "Europe/London" > /dev/null
-
-# Improve the quality of bluetooth audio
-defaults write com.apple.BluetoothAudioAgent "Apple Bitpool Min (editable)" -int 40
 
 ###############################################################################
 # Screen                                                                      #
@@ -119,6 +110,10 @@ defaults write com.apple.screencapture type -string "png"
 ###############################################################################
 # Finder                                                                      #
 ###############################################################################
+
+# Finder: keep folders on top, in windows and on the desktop
+defaults write com.apple.finder _FXSortFoldersFirst -bool true
+defaults write com.apple.finder _FXSortFoldersFirstOnDesktop -bool true
 
 # Set Desktop as the default location for new Finder windows
 # For other paths, use `PfLo` and `file:///full/path/here/`
@@ -153,7 +148,7 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:showItemInfo true" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:gridSpacing 85" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:iconSize 88" ~/Library/Preferences/com.apple.finder.plist
+/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:iconSize 96" ~/Library/Preferences/com.apple.finder.plist
 
 # Use list view in all Finder windows by default
 # Four-letter codes for the other view modes: `icnv`, `clmv`, `Flwv`
@@ -176,23 +171,20 @@ defaults write com.apple.finder FXInfoPanesExpanded -dict \
 # Dock, and hot corners                                            #
 ###############################################################################
 
-# Set the icon size of Dock items to 36 pixels
-defaults write com.apple.dock tilesize -int 50
+# Set the icon size of Dock items to 70 pixels
+defaults write com.apple.dock tilesize -int 70
 
 # Minimize windows into their application’s icon
 defaults write com.apple.dock minimize-to-application -bool true
 
 # Automatically hide and show the Dock
-# defaults write com.apple.dock autohide -bool true
+defaults write com.apple.dock autohide -bool true
 
 # Make Dock icons of hidden applications translucent
 defaults write com.apple.dock showhidden -bool true
 
 # Don’t show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false
-
-# Reset Launchpad, but keep the desktop wallpaper intact
-find "$HOME/Library/Application Support/Dock" -name "*-*.db" -maxdepth 1 -delete
 
 ###############################################################################
 # TextEdit                                                                    #
@@ -217,19 +209,17 @@ open -g -a /Applications/iTerm.app  $HOME/.dotfiles/prefs/Afterglow.itermcolors
 open -g -a /System/Applications/Utilities/Terminal.app  $HOME/.dotfiles/prefs/Afterglow.terminal
 
 # Specify the preferences directory
-defaults write com.googlecode.iterm2.plist PrefsCustomFolder -string "~/.dotfiles/files/config/iterm2/"
+defaults write com.googlecode.iterm2 PrefsCustomFolder -string "~/.dotfiles/files/config/iterm2/"
 
 # Tell iTerm2 to use the custom preferences in the directory
-defaults write com.googlecode.iterm2.plist LoadPrefsFromCustomFolder -bool true
+defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 
-# ###############################################################################
-# # Mail                                                                        #
-# ###############################################################################
+# Save automatically
+defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile -bool true
+defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile_selection -int 2
 
-# # Display emails in threaded mode, sorted by date (oldest at the top)
-# defaults write com.apple.mail DraftsViewerAttributes -dict-add "DisplayInThreadedMode" -string "yes"
-# defaults write com.apple.mail DraftsViewerAttributes -dict-add "SortedDescending" -string "yes"
-# defaults write com.apple.mail DraftsViewerAttributes -dict-add "SortOrder" -string "received-date"
+# Set the password manager
+defaults write com.googlecode.iterm2 NoSyncPasswordManagerDataSourceName -string "OnePassword"
 
 ###############################################################################
 # Sublime Text                                                                #
@@ -264,6 +254,4 @@ if [ -e /Applications/Transmission.app ]; then
     defaults write org.m0k.transmission WarningLegal -bool false
 fi
 
-#defaults write /Library/Preferences/com.apple.loginwindow HiddenUsersList -array-addadmin
-#sudo defaults delete /Library/Preferences/com.apple.loginwindow HideAdminUsers true
-
+killall Dock Finder SystemUIServer

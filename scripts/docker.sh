@@ -12,7 +12,7 @@ fi
 
 plugin_dir="$(brew --prefix)/lib/docker/cli-plugins"
 tmp="$(mktemp "${config}.XXXXXX")"
-#trap 'rm -f "$tmp"' EXIT
+trap 'rm -f "$tmp"' EXIT
 
 jq --arg plugin_dir "$plugin_dir" \
   '.credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]' \
