@@ -19,7 +19,7 @@ function phpunit -d "Runs PHPUnit" --wraps=phpunit
 
     eval $PREFIX/bin/terminal-notifier -activate "com.googlecode.iTerm2" \
                                        -contentImage "$IMAGE" \
-                                       -title P"HPUnit" \
+                                       -title "PHPUnit" \
                                        -subtitle "$TITLE" \
                                        -sound "$SOUND" \
                                        -message "$MESSAGE"
