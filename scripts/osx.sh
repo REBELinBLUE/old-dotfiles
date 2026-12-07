@@ -10,7 +10,7 @@ fi
 # Ask for the administrator password upfront
 sudo -v
 
-# Keep-alive: update existing `sudo` time stamp until `.osx` has finished
+# Keep-alive: update existing `sudo` time stamp until `osx.sh` has finished
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 ###############################################################################
@@ -34,9 +34,6 @@ defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
 # Automatically quit printer app once the print jobs complete
 defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
 
-# Remove duplicates in the “Open With” menu (also see `lscleanup` alias)
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user
-
 # Restart automatically if the computer freezes
 #sudo systemsetup -setrestartfreeze on
 
@@ -53,16 +50,12 @@ defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
 defaults write NSGlobalDomain AppleIconAppearanceTheme -string "RegularDark"
 
-# Prefer tabs when opening documents: Never (this is the "prefer tabs never" FIXME)
+# Prefer tabs when opening documents: Never
 defaults write NSGlobalDomain AppleWindowTabbingMode -string "manual"
 
 # Turn off window tiling by dragging to screen edges, and margins between tiled windows
 defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
 defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
-
-# Hot corner: bottom right starts the screen saver
-defaults write com.apple.dock wvous-br-corner -int 5
-defaults write com.apple.dock wvous-br-modifier -int 0
 
 ###############################################################################
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
@@ -70,6 +63,9 @@ defaults write com.apple.dock wvous-br-modifier -int 0
 
 # Trackpad tracking speed
 defaults write NSGlobalDomain com.apple.trackpad.scaling -float 0.875
+
+# Keyboard navigation: Tab moves focus between all controls
+defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
 
 # Trackpad: tap to click, for this user and the login screen
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
@@ -101,9 +97,6 @@ sudo systemsetup -settimezone "Europe/London" > /dev/null
 defaults write com.apple.screensaver askForPassword -int 1
 defaults write com.apple.screensaver askForPasswordDelay -int 0
 
-# Save screenshots to the desktop
-defaults write com.apple.screencapture location -string "$HOME/Desktop"
-
 # Save screenshots in PNG format (other options: BMP, GIF, JPG, PDF, TIFF)
 defaults write com.apple.screencapture type -string "png"
 
@@ -115,7 +108,7 @@ defaults write com.apple.screencapture type -string "png"
 defaults write com.apple.finder _FXSortFoldersFirst -bool true
 defaults write com.apple.finder _FXSortFoldersFirstOnDesktop -bool true
 
-# Set Desktop as the default location for new Finder windows
+# Set Home as the default location for new Finder windows
 # For other paths, use `PfLo` and `file:///full/path/here/`
 defaults write com.apple.finder NewWindowTarget -string "PfHm"
 defaults write com.apple.finder NewWindowTargetPath -string "file://$HOME/"
@@ -150,15 +143,14 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:gridSpacing 85" ~/Library/Preferences/com.apple.finder.plist
 /usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:iconSize 96" ~/Library/Preferences/com.apple.finder.plist
 
-# Use list view in all Finder windows by default
-# Four-letter codes for the other view modes: `icnv`, `clmv`, `Flwv`
+# Use column view in all Finder windows by default
+# Four-letter codes for the view modes: `icnv` icon, `Nlsv` list, `clmv` column, `glyv` gallery
 defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
 
 # Disable the warning when changing a file extension
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 
-# Expand the following File Info panes:
-# “General”, “Open with”, and “Sharing & Permissions”
+# Expand all File Info panes
 defaults write com.apple.finder FXInfoPanesExpanded -dict \
     Comments -bool true \
     MetaData -bool true \
@@ -168,7 +160,7 @@ defaults write com.apple.finder FXInfoPanesExpanded -dict \
     Privileges -bool true
 
 ###############################################################################
-# Dock, and hot corners                                            #
+# Dock, and hot corners                                                       #
 ###############################################################################
 
 # Set the icon size of Dock items to 70 pixels
@@ -185,6 +177,10 @@ defaults write com.apple.dock showhidden -bool true
 
 # Don’t show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false
+
+# Hot corner: bottom right starts the screen saver
+defaults write com.apple.dock wvous-br-corner -int 5
+defaults write com.apple.dock wvous-br-modifier -int 0
 
 ###############################################################################
 # TextEdit                                                                    #
@@ -203,10 +199,10 @@ defaults write com.apple.TextEdit PlainTextEncodingForWrite -int 4
 
 # FIXME: Add cursor setting & set the theme to default
 # Install the IR_Black and Afterglow theme for iTerm & Terminal
-open -g -a /Applications/iTerm.app $HOME/.dotfiles/prefs/IR_Black.itermcolors
 open -g -a /System/Applications/Utilities/Terminal.app $HOME/.dotfiles/prefs/IR_Black.terminal
-open -g -a /Applications/iTerm.app  $HOME/.dotfiles/prefs/Afterglow.itermcolors
 open -g -a /System/Applications/Utilities/Terminal.app  $HOME/.dotfiles/prefs/Afterglow.terminal
+# open -g -a /Applications/iTerm.app $HOME/.dotfiles/prefs/IR_Black.itermcolors
+# open -g -a /Applications/iTerm.app  $HOME/.dotfiles/prefs/Afterglow.itermcolors
 
 # Specify the preferences directory
 defaults write com.googlecode.iterm2 PrefsCustomFolder -string "~/.dotfiles/files/config/iterm2/"
@@ -229,8 +225,8 @@ defaults write com.googlecode.iterm2 NoSyncPasswordManagerDataSourceName -string
 mkdir -p "$HOME/Library/Application Support/Sublime Text/Packages/User/"
 mkdir -p "$HOME/Library/Application Support/Sublime Text/Installed Packages/"
 
-curl -o "Package Control.sublime-package" https://packagecontrol.io/Package%20Control.sublime-package
-mv "Package Control.sublime-package" "$HOME/Library/Application Support/Sublime Text/Installed Packages/" 2> /dev/null
+curl -fsSL -o "$HOME/Library/Application Support/Sublime Text/Installed Packages/Package Control.sublime-package" \
+    https://packagecontrol.io/Package%20Control.sublime-package
 
 ###############################################################################
 # Transmission                                                                #
