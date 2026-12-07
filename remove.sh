@@ -30,6 +30,7 @@ paths_to_remove=(
     "$HOME/.config/vim/vimrc"
     "$HOME/.cache/vim"
     "$HOME/.config/vim"
+    "$XDG_RUNTIME_DIR/1password/agent.sock"
 )
 
 for path in "${paths_to_remove[@]}"; do

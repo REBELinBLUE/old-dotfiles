@@ -29,7 +29,7 @@ set -xg LC_COLLATE C
 set -xg NPM_CONFIG_LOGLEVEL "error"
 
 # Set the session ssh-agent socket path
-set -xg SSH_AUTH_SOCK $XDG_RUNTIME_DIR/1password/agent.sock
+set -xg SSH_AUTH_SOCK  ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
 
 # Set the composer home dir
 set -xg COMPOSER_HOME $XDG_CONFIG_HOME/composer

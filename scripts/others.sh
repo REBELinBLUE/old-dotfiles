@@ -64,9 +64,6 @@ cargo install jless
 
 pyenv install 2.7.18
 
-mkdir -p $XDG_RUNTIME_DIR/1password
-ln -s ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock $XDG_RUNTIME_DIR/1password/agent.sock
-
 #ln -s ~/.dotfiles/bin/notify-yubikey-sign /usr/local/bin/notify-yubikey-sign
 #ln -s ~/.dotfiles/bin/notify-yubikey-ssh /usr/local/bin/notify-yubikey-ssh
 
