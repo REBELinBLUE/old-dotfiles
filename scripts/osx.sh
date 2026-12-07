@@ -216,23 +216,11 @@ open -g -a /System/Applications/Utilities/Terminal.app $HOME/.dotfiles/prefs/IR_
 open -g -a /Applications/iTerm.app  $HOME/.dotfiles/prefs/Afterglow.itermcolors
 open -g -a /System/Applications/Utilities/Terminal.app  $HOME/.dotfiles/prefs/Afterglow.terminal
 
-# Don’t display the annoying prompt when quitting iTerm
-defaults write com.googlecode.iterm2 PromptOnQuit -bool true
+# Specify the preferences directory
+defaults write com.googlecode.iterm2.plist PrefsCustomFolder -string "~/.dotfiles/files/config/iterm2/"
 
-# Set tmux to open in a new tab on the current window
-defaults write com.googlecode.iterm2 OpenTmuxWindowsIn -int 2
-
-# Set font colours
-/usr/libexec/PlistBuddy -c 'Set :"New Bookmarks":0:"Use Bold Font" true' ~/Library/Preferences/com.googlecode.iterm2.plist
-/usr/libexec/PlistBuddy -c 'Set :"New Bookmarks":0:"Use Bright Bold" false' ~/Library/Preferences/com.googlecode.iterm2.plist
-/usr/libexec/PlistBuddy -c 'Set :"New Bookmarks":0:"Use Italic Font" false' ~/Library/Preferences/com.googlecode.iterm2.plist
-/usr/libexec/PlistBuddy -c 'Set :"New Bookmarks":0:"Use Non-ASCII Font" true' ~/Library/Preferences/com.googlecode.iterm2.plist
-/usr/libexec/PlistBuddy -c 'Set :"New Bookmarks":0:"Non-ASCII Anti Aliased" true' ~/Library/Preferences/com.googlecode.iterm2.plist
-/usr/libexec/PlistBuddy -c 'Set :"New Bookmarks":0:"ASCII Anti Aliased" true' ~/Library/Preferences/com.googlecode.iterm2.plist
-/usr/libexec/PlistBuddy -c 'Add :"New Bookmarks":0:"Non Ascii Font" string "Monaco 12"' ~/Library/Preferences/com.googlecode.iterm2.plist
-/usr/libexec/PlistBuddy -c 'Set :"New Bookmarks":0:"Normal Font" "Monaco 12"' ~/Library/Preferences/com.googlecode.iterm2.plist
-/usr/libexec/PlistBuddy -c 'Set :"New Bookmarks":0:"Terminal Type" "xterm-256color"' ~/Library/Preferences/com.googlecode.iterm2.plist
-/usr/libexec/PlistBuddy -c 'Set :"New Bookmarks":0:"Scrollback Lines" 1000' ~/Library/Preferences/com.googlecode.iterm2.plist
+# Tell iTerm2 to use the custom preferences in the directory
+defaults write com.googlecode.iterm2.plist LoadPrefsFromCustomFolder -bool true
 
 # ###############################################################################
 # # Mail                                                                        #

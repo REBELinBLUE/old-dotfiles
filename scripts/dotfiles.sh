@@ -85,6 +85,10 @@ if [ ! -e $HOME/.config/readline/inputrc ]; then
     ln -s $HOME/.dotfiles/files/config/inputrc $HOME/.config/readline/inputrc
 fi
 
+if [ ! -e $HOME/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty ]; then
+    ln -s $HOME/.dotfiles/files/config/config.ghostty $HOME/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty
+fi
+
 if [ ! -d $HOME/.config/tvnamer/ ]; then
     mkdir -p $HOME/.config/tvnamer/
 fi
