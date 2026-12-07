@@ -70,14 +70,4 @@ e_arrow 'Downloading PHP Manual for Psysh'
 mkdir -p ~/.local/share/psysh/
 curl -LsS http://psysh.org/manual/en/php_manual.sqlite -o ~/.local/share/psysh/php_manual.sqlite
 
-if [ ! -d $HOME/.config/composer/ ]; then
-    mkdir -p $HOME/.config/composer/
-fi
-
-if [ ! -f $HOME/.config/composer/composer.json ]; then
-    ln -s $HOME/.dotfiles/files/config/composer/composer.json $HOME/.config/composer/composer.json
-    ln -s $HOME/.dotfiles/files/config/composer/composer.lock $HOME/.config/composer/composer.lock
-    ln -s $HOME/.dotfiles/files/config/composer/config.json $HOME/.config/composer/config.json
-fi
-
 $(brew --prefix composer)/bin/composer global install

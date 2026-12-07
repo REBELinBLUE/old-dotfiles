@@ -57,10 +57,6 @@ if [ ! -e $HOME/.config/tvnamer/tvnamer.json ]; then
     ln -s $HOME/.dotfiles/files/config/tvnamer.json $HOME/.config/tvnamer/tvnamer.json
 fi
 
-if [ ! -d $HOME/.cache/terraform ]; then
-    mkdir -p $HOME/.cache/terraform
-fi
-
 # Symlink gnupg
 if [ ! -f $HOME/.gnupg/gpg-agent.conf ]; then
     ln -s $HOME/.dotfiles/files/config/gpg-agent.conf $HOME/.gnupg/gpg-agent.conf

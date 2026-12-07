@@ -22,6 +22,7 @@ for package in "${packages_to_remove[@]}"; do
 done
 
 paths_to_remove=(
+    "$HOME/.config/composer"
 )
 
 for path in "${paths_to_remove[@]}"; do

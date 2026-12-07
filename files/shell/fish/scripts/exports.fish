@@ -31,9 +31,8 @@ set -xg NPM_CONFIG_LOGLEVEL "error"
 # Set the session ssh-agent socket path
 set -xg SSH_AUTH_SOCK  ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
 
-# Set the composer home dir
-set -xg COMPOSER_HOME $XDG_CONFIG_HOME/composer
-set -xg COMPOSER_CACHE_DIR $XDG_CACHE_HOME/composer
+# FIXME: Remove this once XDG_CONFIG_HOME is gone
+set -xg COMPOSER_HOME $HOME/.composer
 
 # Other config files
 set -xg GETIPLAYER_PROFILE $XDG_CONFIG_HOME/get_iplayer
@@ -56,7 +55,7 @@ fish_add_path --global --path --append \
             $HOME/.krew/bin \
             $HOME/.docker/bin \
             $GOPATH/bin \
-            $COMPOSER_HOME/vendor/bin \
+            $HOME/.composer/vendor/bin \
             $HOME/.cargo/bin \
             $HOME/Library/Python/*/bin
 
