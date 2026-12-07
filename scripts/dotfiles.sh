@@ -87,30 +87,8 @@ if [ ! -e $HOME/.config/tvnamer/tvnamer.json ]; then
     ln -s $HOME/.dotfiles/files/config/tvnamer.json $HOME/.config/tvnamer/tvnamer.json
 fi
 
-# Symlink vimrc
-if [ ! -d $HOME/.config/vim/ ]; then
-    mkdir -p $HOME/.config/vim/
-fi
-
-if [ ! -e $HOME/.config/vim/vimrc ]; then
-    ln -s $HOME/.dotfiles/files/config/vimrc $HOME/.config/vim/vimrc
-fi
-
-if [ ! -d $HOME/.cache/vim ]; then
-    mkdir -p $HOME/.cache/vim
-fi
-
 if [ ! -d $HOME/.cache/terraform ]; then
     mkdir -p $HOME/.cache/terraform
-fi
-
-# Symlink npmrc
-if [ ! -d $HOME/.config/npm/ ]; then
-    mkdir -p $HOME/.config/npm/
-fi
-
-if [ ! -e $HOME/.config/npm/npmrc ]; then
-    ln -s $HOME/.dotfiles/files/config/npmrc $HOME/.config/npm/npmrc
 fi
 
 # Symlink gnupg

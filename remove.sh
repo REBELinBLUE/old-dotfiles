@@ -26,6 +26,10 @@ for package in "${packages_to_remove[@]}"; do
 done
 
 paths_to_remove=(
+    "$XDG_CONFIG_HOME/npm/npmrc"
+    "$HOME/.config/vim/vimrc"
+    "$HOME/.cache/vim"
+    "$HOME/.config/vim"
 )
 
 for path in "${paths_to_remove[@]}"; do
