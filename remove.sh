@@ -34,6 +34,8 @@ paths_to_remove=(
     "$HOME/.sleep"
     "$HOME/.wakeup"
     "$HOME/.nanorc"
+    "$HOME/.config/topgrade.toml"
+    "$HOME/.config/starship.toml"
 )
 
 for path in "${paths_to_remove[@]}"; do
