@@ -7,9 +7,9 @@ else
 end
 
 # Homebrew options from brew shellenv
-set -gx HOMEBREW_PREFIX "/opt/homebrew"
-set -gx HOMEBREW_CELLAR "/opt/homebrew/Cellar"
-set -gx HOMEBREW_REPOSITORY "/opt/homebrew"
+set -xg HOMEBREW_PREFIX "/opt/homebrew"
+set -xg HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
+set -xg HOMEBREW_REPOSITORY "$HOMEBREW_PREFIX"
 
 # XDG directories
 set -xg XDG_CONFIG_HOME $HOME/.config
@@ -18,13 +18,10 @@ set -xg XDG_DATA_HOME $HOME/.local/share
 set -xg XDG_STATE_HOME $HOME/.local/state
 set -xg XDG_RUNTIME_DIR $XDG_CACHE_HOME
 
-# Setup terminal, and turn on colors
-set -x TERM "xterm-256color"
-
-# Prefer UK English and use UTF-8.
+# Prefer UK English and use UTF-8, but sort bytewise. Don't set LC_ALL: it
+# overrides every LC_* variable, including LC_COLLATE.
 set -xg LANG "en_GB.UTF-8"
 set -xg LC_CTYPE "en_GB.UTF-8"
-set -xg LC_ALL "en_GB.UTF-8"
 set -xg LC_MESSAGES "en_GB.UTF-8"
 set -xg LC_COLLATE C
 
@@ -32,7 +29,6 @@ set -xg LC_COLLATE C
 set -xg NPM_CONFIG_LOGLEVEL "error"
 
 # Set the session ssh-agent socket path
-#set -xg GPG_TTY (tty)
 set -xg SSH_AUTH_SOCK $XDG_RUNTIME_DIR/1password/agent.sock
 
 # Set the composer home dir
@@ -50,29 +46,27 @@ set -xg TG_LOG_FORMAT bare
 
 set -xg nvm_prefix $HOMEBREW_PREFIX/opt/nvm
 
-set -gx QUOTING_STYLE literal
+set -xg QUOTING_STYLE literal
 
 set -xg GOPATH $HOME/.go
 
-fish_add_path /usr/local/sbin
-
-set -xga PATH /usr/local/MacGPG2/bin \
-            #/Applications/PhpStorm.app/Contents/MacOS \
-            #/Applications/DataGrip.app/Contents/MacOS \
-            #/Applications/IntelliJ\ IDEA.app/Contents/MacOS \
-            #/Applications/GoLand.app/Contents/MacOS \
+# fish_add_path skips dirs that don't exist or are already in PATH, so nested
+# shells don't duplicate entries. --global --path edits PATH directly instead of
+# the universal fish_user_paths.
+fish_add_path --global --path --append \
+            /usr/local/MacGPG2/bin \
             $HOME/.local/bin \
-            #$GEM_HOME/bin \
             $HOME/.krew/bin \
             $HOME/.docker/bin \
             $GOPATH/bin \
             $COMPOSER_HOME/vendor/bin \
             $HOME/.cargo/bin \
-            $HOME/Library/Python/3.9/bin \
-            $HOME/Library/Python/3.10/bin \
-            $HOME/Library/Python/3.11/bin
+            $HOME/Library/Python/*/bin
 
-set -xgp PATH $HOMEBREW_PREFIX/opt/vim/bin \
+# --move keeps this block at the front even if a parent process already put
+# some of these dirs further down PATH.
+fish_add_path --global --path --move \
+        $HOMEBREW_PREFIX/opt/vim/bin \
         $HOMEBREW_PREFIX/opt/nano/bin \
         $HOMEBREW_PREFIX/opt/sqlite/bin \
         $HOMEBREW_PREFIX/bin \
@@ -87,42 +81,30 @@ set -xgp PATH $HOMEBREW_PREFIX/opt/vim/bin \
         $HOMEBREW_PREFIX/opt/gnu-getopt/bin \
         $HOMEBREW_PREFIX/opt/grep/libexec/gnubin \
         $HOMEBREW_PREFIX/opt/mysql-client@8.4/bin \
-        $HOMEBREW_PREFIX/opt/postgresql@16/bin
+        $HOMEBREW_PREFIX/opt/postgresql@16/bin \
+        /usr/local/sbin
 
-set -xg MANPATH $HOMEBREW_PREFIX/opt/findutils/libexec/gnuman \
-                $HOMEBREW_PREFIX/opt/coreutils/share/man \
-                $HOMEBREW_PREFIX/opt/gnu-tar/libexec/gnuman \
-                $HOMEBREW_PREFIX/opt/gnu-which/libexec/gnuman \
-                $HOMEBREW_PREFIX/opt/gnu-sed/libexec/gnuman \
-                $HOMEBREW_PREFIX/opt/make/libexec/gnuman \
-                $HOMEBREW_PREFIX/opt/mysql-client@8.4/share/man \
-                $HOMEBREW_PREFIX/opt/postgresql@16/share/man \
-                $HOMEBREW_PREFIX/share/man \
-                /usr/local/MacGPG2/share/man \
-                /usr/local/share/man \
-                /usr/share/man
+# MANPATH is deliberately left unset. When it is unset, macOS man (/usr/bin/man,
+# search_path) builds the search path from PATH: for each entry it uses
+# <dir>/man if that exists, otherwise for */bin dirs ../share/man and ../man
+# (so /usr/bin gives /usr/share/man). Homebrew puts a man/ link inside each
+# libexec/gnubin, so the GNU pages win in the same order as the GNU commands,
+# and anything added to PATH brings its man pages with it. Uncomment only if a
+# page can't be found that way.
+#set -xg MANPATH $HOMEBREW_PREFIX/opt/findutils/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/coreutils/share/man \
+#                $HOMEBREW_PREFIX/opt/gnu-tar/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/gnu-which/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/gnu-sed/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/make/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/mysql-client@8.4/share/man \
+#                $HOMEBREW_PREFIX/opt/postgresql@16/share/man \
+#                $HOMEBREW_PREFIX/share/man \
+#                /usr/local/MacGPG2/share/man \
+#                "" # Trailing ':' makes man also search its default dirs
 
 # Set LS_COLORS
 eval (dircolors -c $HOME/.dotfiles/files/shell/fish/dircolors | sed 's/>&\/dev\/null$//')
 
 # Fix behat colours
 set -xg BEHAT_PARAMS '{"formatters": {"pretty": {"output_styles": {"comment": ["blue"]}}}}'
-
-# {
-#     "output_styles": {
-#         "keyboard": [null, null, ["bold"]],
-#         "stdout": [null, null, []],
-#         "exception": ["red"],
-#         "undefined": ["yellow"],
-#         "pending": ["yellow"],
-#         "pending_param": ["yellow", null, ["bold"]],
-#         "failed": ["red"],
-#         "failed_param": ["red", null, ["bold"]],
-#         "passed": ["green"],
-#         "passed_param": ["green", null, ["bold"]],
-#         "skipped": ["cyan"],
-#         "skipped_param": ["cyan", null, ["bold"]],
-#         "comment":["blue"],
-#         "tag": ["cyan"]
-#     }
-# }
