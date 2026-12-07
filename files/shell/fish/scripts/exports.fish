@@ -37,7 +37,6 @@ set -xg COMPOSER_CACHE_DIR $XDG_CACHE_HOME/composer
 
 # Other config files
 set -xg GETIPLAYER_PROFILE $XDG_CONFIG_HOME/get_iplayer
-set -xg INPUTRC $XDG_CONFIG_HOME/readline/inputrc
 set -xg NVM_DIR $XDG_CONFIG_HOME/nvm
 set -xg OP_TOKENS_FILE $HOME/.dotfiles/files/.tokens.env # What is this?
 set -xg TG_LOG_FORMAT bare

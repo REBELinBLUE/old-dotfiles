@@ -40,24 +40,6 @@ if [ ! -d $HOME/.local ]; then
     mkdir -p $HOME/.local/share/
 fi
 
-#  Setup initial git config
-if [ ! -d $HOME/.config/git ]; then
-    mkdir -p $HOME/.config/git
-fi
-
-if [ ! -f $HOME/.config/git/config ]; then
-    echo -e "[include]\n    path = $HOME/.config/git/base_config" > $HOME/.config/git/config
-
-    # [user]
-    #     name = Stephen Ball
-    #     email = stephen.ball@foo-bar.com
-    #     signingkey = xyz
-
-    # Alternative name/email
-    # [includeIf "hasconfig:remote.*.url:git@github.com:REBELinBLUE/**"]
-    #     path = ~/.config/git/personal
-fi
-
 if [ ! -d $HOME/.ssh ]; then
     mkdir $HOME/.ssh
 fi
@@ -69,10 +51,6 @@ fi
 # Symlink inputrc
 if [ ! -d $HOME/.config/readline/ ]; then
     mkdir -p $HOME/.config/readline/
-fi
-
-if [ ! -e $HOME/.config/readline/inputrc ]; then
-    ln -s $HOME/.dotfiles/files/config/inputrc $HOME/.config/readline/inputrc
 fi
 
 if [ ! -e $HOME/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty ]; then
