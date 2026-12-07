@@ -15,14 +15,18 @@ fi
 brew install dockutil
 
 dockutil --remove all --no-restart
-dockutil --add /Applications/Google\ Chrome.app --no-restart
-dockutil --add /Applications/Mimestream.app --no-restart
-dockutil --add /Applications/Things3.app --no-restart
-dockutil --add /Applications/Slack.app --no-restart
+#dockutil --add /Applications/Safari.app --no-restart # Personal
+dockutil --add /Applications/Google\ Chrome.app --no-restart # Work
+#dockutil --add /Applications/Spark\ Desktop.app --no-restart # Personal
+dockutil --add /Applications/Mimestream.app --no-restart # Work
+#dockutil --add /Applications/Reminders.app --no-restart # Personal
+dockutil --add /Applications/Things3.app --no-restart # Work
+dockutil --add /Applications/Slack.app --no-restart # Work
 dockutil --add /Applications/Visual\ Studio\ Code.app --no-restart
-dockutil --add /Applications/PhpStorm.app --no-restart
-dockutil --add /Applications/IntelliJ\ IDEA.app --no-restart
-dockutil --add /Applications/DataGrip.app --no-restart
+dockutil --add /Applications/PhpStorm.app --no-restart # Work
+dockutil --add /Applications/IntelliJ\ IDEA.app --no-restart # Work
+dockutil --add /Applications/DataGrip.app --no-restart # Work
 dockutil --add /Applications/iTerm.app
+#dockutil --add /Applications/MoneyWiz.app # Personal
 
 brew uninstall dockutil
