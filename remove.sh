@@ -31,6 +31,9 @@ paths_to_remove=(
     "$XDG_CONFIG_HOME/hg"
     "$XDG_RUNTIME_DIR/terminfo"
     "$HOME/.editorconfig"
+    "$HOME/.sleep"
+    "$HOME/.wakeup"
+    "$HOME/.nanorc"
 )
 
 for path in "${paths_to_remove[@]}"; do

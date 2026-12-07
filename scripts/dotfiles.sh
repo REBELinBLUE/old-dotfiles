@@ -147,11 +147,3 @@ if [ ! -f $HOME/.config/extras.fish ]; then
     echo "set -gx HOMEBREW_GITHUB_API_TOKEN your_token_here" >> $HOME/.config/extras.fish
     $EDITOR $HOME/.config/extras.fish
 fi
-
-if [ ! -e $HOME/.wakeup ]; then
-    ln -s $HOME/.dotfiles/files/.wakeup $HOME/.wakeup
-fi
-
-if [ ! -e $HOME/.sleep ]; then
-    ln -s $HOME/.dotfiles/files/.sleep $HOME/.sleep
-fi
