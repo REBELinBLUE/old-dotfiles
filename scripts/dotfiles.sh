@@ -40,14 +40,6 @@ if [ ! -d $HOME/.local ]; then
     mkdir -p $HOME/.local/share/
 fi
 
-if [ ! -d $HOME/.ssh ]; then
-    mkdir $HOME/.ssh
-fi
-
-if [ ! -f $HOME/.ssh/config ]; then
-    echo -e "Include $HOME/.dotfiles/files/.ssh/config.d/*.config" > $HOME/.ssh/config
-fi
-
 # Symlink inputrc
 if [ ! -d $HOME/.config/readline/ ]; then
     mkdir -p $HOME/.config/readline/

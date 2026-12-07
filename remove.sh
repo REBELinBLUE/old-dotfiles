@@ -14,10 +14,6 @@ packages_to_remove=(
 
 )
 
-if [ -e $HOME/.ssh/config.d ]; then
-    rm $HOME/.ssh/config.d
-fi
-
 for package in "${packages_to_remove[@]}"; do
     if brew list "$package" &>/dev/null; then
         e_arrow "Removing $package..."
