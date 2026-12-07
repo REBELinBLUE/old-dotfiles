@@ -35,7 +35,6 @@ set -xg SSH_AUTH_SOCK ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/age
 set -xg COMPOSER_HOME $HOME/.composer
 
 # Other config files
-set -xg GETIPLAYER_PROFILE $XDG_CONFIG_HOME/get_iplayer
 set -xg NVM_DIR $XDG_CONFIG_HOME/nvm
 set -xg OP_TOKENS_FILE $HOME/.dotfiles/files/.tokens.env # What is this?
 set -xg TG_LOG_FORMAT bare

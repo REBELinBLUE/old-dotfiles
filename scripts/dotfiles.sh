@@ -49,14 +49,6 @@ if [ ! -e $HOME/Library/Application\ Support/com.mitchellh.ghostty/config.ghostt
     ln -s $HOME/.dotfiles/files/config/config.ghostty $HOME/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty
 fi
 
-if [ ! -d $HOME/.config/tvnamer/ ]; then
-    mkdir -p $HOME/.config/tvnamer/
-fi
-
-if [ ! -e $HOME/.config/tvnamer/tvnamer.json ]; then
-    ln -s $HOME/.dotfiles/files/config/tvnamer.json $HOME/.config/tvnamer/tvnamer.json
-fi
-
 # Symlink gnupg
 if [ ! -f $HOME/.gnupg/gpg-agent.conf ]; then
     ln -s $HOME/.dotfiles/files/config/gpg-agent.conf $HOME/.gnupg/gpg-agent.conf
@@ -68,10 +60,6 @@ fi
 
 if [ ! -f $HOME/.gnupg/scdaemon.conf ]; then
     ln -s $HOME/.dotfiles/files/config/scdaemon.conf $HOME/.gnupg/scdaemon.conf
-fi
-
-if [ ! -f $HOME/.config/get_iplayer/options ]; then
-    ln -s $HOME/.dotfiles/files/config/get_iplayer $HOME/.config/get_iplayer/options
 fi
 
 /usr/local/MacGPG2/bin/gpgconf --kill all
