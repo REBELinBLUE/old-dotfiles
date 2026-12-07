@@ -29,7 +29,7 @@ set -xg LC_COLLATE C
 set -xg NPM_CONFIG_LOGLEVEL "error"
 
 # Set the session ssh-agent socket path
-set -xg SSH_AUTH_SOCK  ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+set -xg SSH_AUTH_SOCK ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
 
 # FIXME: Remove this once XDG_CONFIG_HOME is gone
 set -xg COMPOSER_HOME $HOME/.composer
@@ -100,7 +100,11 @@ fish_add_path --global --path --move \
 #                "" # Trailing ':' makes man also search its default dirs
 
 # Set LS_COLORS
-eval (dircolors -c $HOME/.dotfiles/files/shell/fish/dircolors | sed 's/>&\/dev\/null$//')
+if status is-interactive
+    if type -q dircolors
+        set -gx LS_COLORS (dircolors -c ~/.dircolors | string split ' ')[3]
+    end
+end
 
 # Fix behat colours
 set -xg BEHAT_PARAMS '{"formatters": {"pretty": {"output_styles": {"comment": ["blue"]}}}}'
