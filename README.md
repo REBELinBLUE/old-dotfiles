@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> THIS REPO IS NOW DEPRECATED, SEE [dotfiles](https://github.com/REBELinBLUE/dotfiles) FOR THE NEW REPO
+
 # dotfiles
 
 This repository contains my system configuration
